@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --location --max-time 90 https://alphaflow-observation-lab.wl03005685.chatgpt.site/alphaflow-collector.zip -o collector.zip
-          echo 'ce3faa7955a2dbe50fedfd22b24b590b696faf79f5b26e541958a23dfd10cfbf  collector.zip' | sha256sum -c -
+          echo '3875f65cf28467df4b3d9a6c06a50dc79d1ce35ad6856af345433c9c79ddec0c  collector.zip' | sha256sum -c -
           unzip -q collector.zip -d cloud
           cp scripts/cloud-job.mjs cloud/collector/cloud-job.mjs
       - name: Acquire the shared update slot
