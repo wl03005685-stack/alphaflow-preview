@@ -23,6 +23,10 @@ if(mode==='claim'){
  const web=resolve(root,'web'),seeds=fs.readdirSync(web).filter(n=>/^[a-zA-Z0-9-]+\.json$/.test(n));
  fs.writeFileSync(resolve(state,'bundled-seeds.json'),JSON.stringify(seeds.map(name=>({name,sha256:createHash('sha256').update(fs.readFileSync(resolve(web,name))).digest('hex')}))));
  for(const name of seeds)fs.unlinkSync(resolve(web,name));
+ // Cache restore is into a brand-new runner: no process can own a cached lock.
+ for(const dir of ['third-party-00406A','third-party-global/00988A','third-party-global/00990A']){
+  const lock=resolve(state,dir,'.lock');if(fs.existsSync(lock))fs.rmdirSync(lock);
+ }
  // Fetch current public records before using official comparisons or backup dates.
  await syncPublishedData(root);
  const tracking=JSON.parse(fs.readFileSync(resolve(root,'web/tracking-data.json')));
@@ -44,7 +48,8 @@ if(mode==='claim'){
   do{try{const r=await fetch('https://wl03005685-stack.github.io/alphaflow-preview/sync-status.json?cloud='+process.env.GITHUB_RUN_ID,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(r.ok){const value=await r.json();if(value.sourceContentId===report.publication.contentId&&Date.parse(value.syncedAt)>=Date.parse(report.publication.checkedAt)){preview={status:'verified',sourceContentId:value.sourceContentId,syncedAt:value.syncedAt,checkedAt:new Date().toISOString()};break;}}}catch{}await new Promise(r=>setTimeout(r,15000));}while(Date.now()<until);
  }
  const failures=Object.entries(report?.funds??{}).filter(([,f])=>f.outcome==='failed').map(([symbol])=>symbol);
- const status=!verified||preview.status!=='verified'?'failed':failures.length||report.pendingCurrentDay?.length?'partial':'completed';
+ const otherGaps=Boolean(report?.actionsRefresh?.status==='failed'||report?.marketRefresh?.failed||report?.overseasRefresh?.status!=='verified');
+ const status=!verified||preview.status!=='verified'?'failed':failures.length||report.pendingCurrentDay?.length||otherGaps?'partial':'completed';
  const receipt={requestId:claim.requestId,status,runUrl,publication:verified?{runId:report.runId,contentId:report.publication.contentId,checkedAt:report.publication.checkedAt}:null,preview};
  fs.writeFileSync(resolve(state,'cloud-result.json'),JSON.stringify({...receipt,sourceFailures:failures},null,2));
  await signedCollectorRequest('/api/update-control/receipt',receipt,key);
