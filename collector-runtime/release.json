@@ -1,0 +1,231 @@
+{
+  "siteVersion": 96,
+  "sourceCommit": "523b640fe22021ed29866bc5203f78f7821d7cda",
+  "sourcePackageSha256": "3875f65cf28467df4b3d9a6c06a50dc79d1ce35ad6856af345433c9c79ddec0c",
+  "files": [
+    {
+      "path": "collector/README.md",
+      "sha256": "879e9e2f3a3873a3b740c977ccee1fa1e5dc8005438fe9b7bad399e7960d8308"
+    },
+    {
+      "path": "collector/actions-refresh.mjs",
+      "sha256": "9ed9324a209fff249ca3dcda1dd0a6498b2e3144ad9e83cc0662ab424bdd5e2e"
+    },
+    {
+      "path": "collector/backfill-core.mjs",
+      "sha256": "589bb185d032b3bcaf871ef525465592fb215988d3da9f970ea4e824cc102f8d"
+    },
+    {
+      "path": "collector/backfill.mjs",
+      "sha256": "b02cd08d2f5069e4a4c0586071d3defd49ab533f6572bab835ba15c81569438c"
+    },
+    {
+      "path": "collector/cathay-public-api.mjs",
+      "sha256": "298b3831f38fba0f9f385ba27f8ceaa36fe322e93acf8dc0d028de81523d7487"
+    },
+    {
+      "path": "collector/host-audit-core.mjs",
+      "sha256": "799fa1e5fcd3d801fce2fe60c4c1cfa6028990b6f729e37985ec965f91cafe37"
+    },
+    {
+      "path": "collector/host-audit-evidence.mjs",
+      "sha256": "2d0dc630c43380db1e950485ca40fd4240278321eb3944b75a0a837b69d2ff5b"
+    },
+    {
+      "path": "collector/host-audit.mjs",
+      "sha256": "595125c4c36f4f8774fbecb4dae281cb8b721a80b14e3ea55e50566808976124"
+    },
+    {
+      "path": "collector/host-audit.sh",
+      "sha256": "ee374e1b65fb61d016d5e602ce466e1a4485110077c51926b9b66fc86a4a7c3e"
+    },
+    {
+      "path": "collector/host-recovery.mjs",
+      "sha256": "aaf620dc18996bef6380f305bf83ac34f676d8b2fc7cafdd4a956efe910a156c"
+    },
+    {
+      "path": "collector/install-backups-windows.ps1",
+      "sha256": "577f2df8c9d14fab7227c0e1c346fc47bfe2be03027a1c95f8708f6aafd46f39"
+    },
+    {
+      "path": "collector/install-host-audit-windows.ps1",
+      "sha256": "bcddb122a793196037e3052caa601ee24578d6b686ef7ae9ee265664932f9f43"
+    },
+    {
+      "path": "collector/install-windows.ps1",
+      "sha256": "d254d4d4b2cd88ef0a16bac2601a5a17c0afc27628d6b6c19af66832b789843f"
+    },
+    {
+      "path": "collector/market-refresh.mjs",
+      "sha256": "2af954003b748943e495369a4166cebda4614186d44d4ab6a7d7690ef94cda08"
+    },
+    {
+      "path": "collector/official-price-fetch.mjs",
+      "sha256": "cfc9ad750671d6aa95cb1b194265d0a7773986c084977ed0a03e3da96be579fa"
+    },
+    {
+      "path": "collector/overseas-refresh.mjs",
+      "sha256": "3707ce448418255c1e4f96a702905baf093c5990ee2a9d2104da6b6713753410"
+    },
+    {
+      "path": "collector/package-lock.json",
+      "sha256": "c651823c86f48b86281ca0237d6b7acbf19f6b1f7334096cf548bc8a437578f0"
+    },
+    {
+      "path": "collector/package.json",
+      "sha256": "eceec916a9ef65f889fba1d098ef15229daa927500f5c57d8f78e9c0d3b33b50"
+    },
+    {
+      "path": "collector/preview-sync.mjs",
+      "sha256": "aa40b83ea3f551566b75248455885d9ebcad0996bf3d140c1af09022791e1987"
+    },
+    {
+      "path": "collector/publisher.mjs",
+      "sha256": "539a192e8904f3584bb7d8a9ba395612d4ec2e8b6f322647d3c4fac19d08dd22"
+    },
+    {
+      "path": "collector/refresh-backups.mjs",
+      "sha256": "48a3bf684fc8d97f938f258bf46b0bc1554d76ab39eeb1d6d72235cb27f219d1"
+    },
+    {
+      "path": "collector/run-backfill.sh",
+      "sha256": "ffbc26a0cd776417a17863709f275d29c1d11b4010a940564a2ed03b8c1aa14f"
+    },
+    {
+      "path": "collector/run-backups.sh",
+      "sha256": "32049e0e354eafa84f200a63a675e9529fb9db8265e01bd983d858ebfe0e30cf"
+    },
+    {
+      "path": "collector/run-host.sh",
+      "sha256": "77c9a814c4bcd6610e8ef5578aadc7b5804dfed3420f055d04467932a2c280e2"
+    },
+    {
+      "path": "collector/run-state.mjs",
+      "sha256": "b60d9af0a2d474cf05005171d0dd66cbfaba5b95f2b699f84129e217520b02c3"
+    },
+    {
+      "path": "collector/run.mjs",
+      "sha256": "e68d3871bdc5c2784f32ddc8ffbd6d7be9db8ac30e180b123a23e0dfde1cbb4c"
+    },
+    {
+      "path": "collector/setup-linux.sh",
+      "sha256": "ba81b03e5cfe249abb7563cd015c92e55c3df58c7f41a8c144efd4bf8962ff2f"
+    },
+    {
+      "path": "collector/setup.mjs",
+      "sha256": "2bc7c250b6c272325c94d648e4de39ec6873f059335f9a944d47efa79fc69ba8"
+    },
+    {
+      "path": "collector/third-party-00406A/README.md",
+      "sha256": "40961840029b1b15b5d2e6ddfe202d636c13a51545b97ae809e133709d09edcc"
+    },
+    {
+      "path": "collector/third-party-00406A/backup-core.mjs",
+      "sha256": "43f9d04e1cd8b1b14f208276c048e8f277664156fa09bc4b054e36ad51448606"
+    },
+    {
+      "path": "collector/third-party-00406A/collect.mjs",
+      "sha256": "ed1e4ea272750aa35013a2a89ff7a11b6c94b9767f8661f52af6ace93a53a684"
+    },
+    {
+      "path": "collector/third-party-data.mjs",
+      "sha256": "27625fb230abe380abfd21ea0f5b186ed935d82ee170a5b7036d5cdb5230ab60"
+    },
+    {
+      "path": "collector/third-party-global.mjs",
+      "sha256": "5ca2e661d00da8feaeb0914c8a1db019a645e2d11a2a8145d5c7bd471b42b935"
+    },
+    {
+      "path": "docs/overseas-symbol-review.json",
+      "sha256": "b947edbb1df1ce45b890619cb275d86832e3ea07cd8de8537394be95a0682901"
+    },
+    {
+      "path": "scripts/browser-collectors.mjs",
+      "sha256": "971a9849676b9de65d1fdca715436d0995603e6d0047276725a276464e15e023"
+    },
+    {
+      "path": "scripts/cathay-parser.mjs",
+      "sha256": "283bee73156666ab07605c506b2f23b578296ee73ffacba22b0deb582ce586e4"
+    },
+    {
+      "path": "scripts/daily-runner.mjs",
+      "sha256": "59312bfdf01eff850596bff64998439e56885c00ab227ff00bf22693983432e2"
+    },
+    {
+      "path": "scripts/ingest-captures.mjs",
+      "sha256": "78a6531e72675c89bb04d6667e81f3f55b757154cc98af74a6f2f1b30680b47e"
+    },
+    {
+      "path": "scripts/latest-collectors.mjs",
+      "sha256": "63866840e9e7123f68be1af0ee33cf8ed577d53f9aed50b7190b1a4af0f9e526"
+    },
+    {
+      "path": "scripts/merge-reviewed-actions.mjs",
+      "sha256": "6e1efe35f80b9b328de6d6c2869f6e4c013249a04cdd30ea8c389887c659f166"
+    },
+    {
+      "path": "scripts/nomura-parser.mjs",
+      "sha256": "d5b79d0708db29ed57090a2e279fc17f0724c59f5381b659781b7f7685ce776e"
+    },
+    {
+      "path": "scripts/parse-issuer.mjs",
+      "sha256": "b1981623dd625b173b566c576491b1fa62805c7db9dd31791cffca623db6c766"
+    },
+    {
+      "path": "scripts/refresh-overseas-snapshot.mjs",
+      "sha256": "cabc402910b9b6cfb5a412ea588d00341bff1a47a5f2b6e8ec5893346d4d76b6"
+    },
+    {
+      "path": "scripts/register-snapshot.mjs",
+      "sha256": "78c88dbac225ec1817c342cd16acd17b5bb9306d5c74c4da356dec41965f4f5f"
+    },
+    {
+      "path": "server/collected-validation.mjs",
+      "sha256": "7ba72d139b618f3283c62b5a2bae38953bc7e85f837d92951b61b279a6846fda"
+    },
+    {
+      "path": "server/collector-protocol.mjs",
+      "sha256": "5323dac54fbc79c7b5ba09de89ea2486192a10ba3caa03c0004d774de2a2c24f"
+    },
+    {
+      "path": "server/engine.mjs",
+      "sha256": "5a7a710441802fc855296454e9139b9239793be13704dbbeff4e09c9effc0ed1"
+    },
+    {
+      "path": "server/market-validation.mjs",
+      "sha256": "189de9e034dbd1b349cc3ed6f5f75bccdc4443244bfe645ab257d5c367ee43db"
+    },
+    {
+      "path": "server/reviewed-actions-validation.mjs",
+      "sha256": "09f09511aee6420b77e8a5698f26eb91979e45636a522feaf207d831d0c4bb49"
+    },
+    {
+      "path": "server/timeline.mjs",
+      "sha256": "67082c5fc7ee7fd7edc3bccd803357ed91c16326e036f4d015b0a54b2bb3fa5b"
+    },
+    {
+      "path": "server/update-status.mjs",
+      "sha256": "445f813d5130f8e39a41c9c795712d222e46532a50edad32bc96817625649e3d"
+    },
+    {
+      "path": "web/overseas-market.js",
+      "sha256": "52c4fd882afcb1e86f89c34681a8644865d5b4055e4759540f9e3732c18d263f"
+    },
+    {
+      "path": "web/reviewed-dividends.js",
+      "sha256": "7f2bf609d8219a30ccfba44cf364282b96181accbfb1bda9795c72782caa896e"
+    },
+    {
+      "path": "web/reviewed-history.js",
+      "sha256": "ae5320e761b2519722ff768ee14da86e880f0bf8f7d9c342c5dc9378544da19b"
+    },
+    {
+      "path": "web/third-party-data.js",
+      "sha256": "07b984250776c35fe0c25d4f482d12953c10007eb2fa669296a6cd2630119054"
+    },
+    {
+      "path": "web/trading-calendar.mjs",
+      "sha256": "ea14b8b062c6a9a27a8e82169df25ef7e6204cb9061ce9b8cb9f83bb201d1528"
+    }
+  ]
+}

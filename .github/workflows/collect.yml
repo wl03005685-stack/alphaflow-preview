@@ -24,12 +24,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Download the verified collector
+      - name: Prepare the versioned and verified collector
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --location --max-time 90 https://alphaflow-observation-lab.wl03005685.chatgpt.site/alphaflow-collector.zip -o collector.zip
-          echo '3875f65cf28467df4b3d9a6c06a50dc79d1ce35ad6856af345433c9c79ddec0c  collector.zip' | sha256sum -c -
-          unzip -q collector.zip -d cloud
+          node scripts/verify-collector-runtime.mjs
+          cp -a collector-runtime cloud
           cp scripts/cloud-job.mjs cloud/collector/cloud-job.mjs
       - name: Acquire the shared update slot
         id: slot
