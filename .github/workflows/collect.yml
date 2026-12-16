@@ -1,0 +1,101 @@
+name: Collect AlphaFlow data
+run-name: AlphaFlow update ${{ inputs.request_id || github.event_name }}
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: Website update request (leave empty for a manual GitHub run)
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: alphaflow-cloud-collection
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      ALPHAFLOW_COLLECTOR_KEY_ID: cloud
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download the verified collector
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --max-time 90 https://alphaflow-observation-lab.wl03005685.chatgpt.site/alphaflow-collector.zip -o collector.zip
+          echo 'e33ef3f8cfccdfc7f6464c21ab4d5b347400ba059d05b2967b51653a03e1823d  collector.zip' | sha256sum -c -
+          unzip -q collector.zip -d cloud
+          cp scripts/cloud-job.mjs cloud/collector/cloud-job.mjs
+      - name: Acquire the shared update slot
+        id: slot
+        working-directory: cloud/collector
+        env:
+          ALPHAFLOW_CLOUD_PRIVATE_JWK: ${{ secrets.ALPHAFLOW_CLOUD_PRIVATE_JWK }}
+          REQUEST_ID: ${{ inputs.request_id }}
+        run: node cloud-job.mjs claim
+      - uses: actions/cache/restore@v4
+        if: steps.slot.outputs.run == 'true'
+        with:
+          path: |
+            cloud/state/third-party-00406A
+            cloud/state/third-party-global
+          key: alphaflow-backup-evidence-v1-${{ github.run_id }}
+          restore-keys: alphaflow-backup-evidence-v1-
+      - name: Prepare fresh public data and the cloud identity
+        if: steps.slot.outputs.run == 'true'
+        working-directory: cloud/collector
+        env:
+          ALPHAFLOW_CLOUD_PRIVATE_JWK: ${{ secrets.ALPHAFLOW_CLOUD_PRIVATE_JWK }}
+        run: node cloud-job.mjs prepare
+      - name: Install the pinned headless browser
+        if: steps.slot.outputs.run == 'true'
+        working-directory: cloud/collector
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Refresh approved backup sources at low frequency
+        if: steps.slot.outputs.run == 'true'
+        working-directory: cloud
+        run: |
+          node collector/third-party-00406A/collect.mjs . || echo '00406A backup unavailable; retaining previous data'
+          node collector/third-party-global.mjs . || echo 'Global backup unavailable; retaining previous data'
+      - name: Collect, validate, publish, and request friends synchronization
+        if: steps.slot.outputs.run == 'true'
+        id: collect
+        continue-on-error: true
+        working-directory: cloud
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node collector/run.mjs --scheduled
+      - name: Verify the published results and record the final state
+        if: always() && steps.slot.outputs.run == 'true'
+        working-directory: cloud/collector
+        env:
+          ALPHAFLOW_CLOUD_PRIVATE_JWK: ${{ secrets.ALPHAFLOW_CLOUD_PRIVATE_JWK }}
+        run: node cloud-job.mjs finish
+      - uses: actions/cache/save@v4
+        if: always() && steps.slot.outputs.run == 'true'
+        with:
+          path: |
+            cloud/state/third-party-00406A
+            cloud/state/third-party-global
+          key: alphaflow-backup-evidence-v1-${{ github.run_id }}
+      - name: Remove the transient private key
+        if: always()
+        run: rm -f cloud/state/private-key.json
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.slot.outputs.run == 'true'
+        with:
+          name: cloud-update-evidence-${{ github.run_id }}
+          retention-days: 14
+          path: |
+            cloud/docs/collection-runs
+            cloud/state/last-run.json
+            cloud/state/task-status.json
+            cloud/state/cloud-result.json
+            cloud/state/host-audit
+            cloud/state/third-party-00406A
+            cloud/state/third-party-global
