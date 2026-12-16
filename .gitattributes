@@ -1,4 +1,2 @@
-*.js text eol=lf
-*.mjs text eol=lf
-*.html text eol=lf
-*.css text eol=lf
+# Preserve the exact already-public release bytes used by release.json hashes.
+collector-runtime/** -text
