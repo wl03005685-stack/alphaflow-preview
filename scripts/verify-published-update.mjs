@@ -1,0 +1,22 @@
+// Read-only data verification and one signed status receipt. No issuer requests.
+import fs from 'node:fs';
+import {resolve} from 'node:path';
+import {verifyCloudPreview} from './cloud-preview-verifier.mjs';
+import {signedCollectorRequest} from '../collector-runtime/collector/publisher.mjs';
+import {validateThirdPartyHoldingsAppend} from '../collector-runtime/web/third-party-data.js';
+const root=resolve('evidence'),report=JSON.parse(fs.readFileSync(resolve(root,'state/last-run.json'))),claim=JSON.parse(fs.readFileSync(resolve(root,'state/cloud-claim.json')));
+if(report.publication?.verified!==true)throw Error('The original update did not verify a formal publication');
+const preview=await verifyCloudPreview(report,{root,validateAppend:validateThirdPartyHoldingsAppend});
+if(!preview)throw Error('The current friends version cannot be proven to retain the requested publication');
+const failures=Object.entries(report.funds??{}).filter(([,v])=>v.outcome==='failed').map(([k])=>k);
+const prices=report.marketRefresh?.failed;
+const gaps=failures.length||report.pendingCurrentDay?.length||report.actionsRefresh?.status==='failed'||(Array.isArray(prices)?prices.length>0:prices)||report.overseasRefresh?.status!=='verified';
+const status=gaps?'partial':'completed';
+const receipt={requestId:claim.requestId,status,runUrl:`https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`,publication:{runId:report.runId,contentId:report.publication.contentId,checkedAt:report.publication.checkedAt},preview};
+const key=JSON.parse(process.env.ALPHAFLOW_CLOUD_PRIVATE_JWK??'null');if(!key?.d)throw Error('Cloud status signer is unavailable');
+process.env.ALPHAFLOW_COLLECTOR_KEY_ID='cloud';
+await signedCollectorRequest('/api/update-control/receipt',receipt,key);
+const result={...receipt,sourceRunId:process.env.SOURCE_RUN_ID,verifiedAt:new Date().toISOString(),sourceFailures:failures,issuerRequests:0,originalEvidencePreserved:true};
+fs.writeFileSync('verification-result.json',JSON.stringify(result,null,2));
+fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,`## Published update verification\n\nResult: **${status}**\n\nMode: ${preview.verificationMode}\n\nCurrent friends publication: ${preview.sourceContentId}\n\nIssuer requests: **0**\n`);
+console.log(JSON.stringify(result));

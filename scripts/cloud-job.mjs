@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {signedCollectorRequest,syncPublishedData} from './publisher.mjs';
+import {verifyCloudPreview} from './cloud-preview-verifier.mjs';
+import {validateThirdPartyHoldingsAppend} from '../web/third-party-data.js';
 const root=resolve('..'),state=resolve(root,'state');fs.mkdirSync(state,{recursive:true,mode:0o700});
 const key=JSON.parse(process.env.ALPHAFLOW_CLOUD_PRIVATE_JWK??'null');
 if(!key?.d||key.crv!=='P-256')throw Error('Cloud signing key is unavailable');
@@ -45,7 +47,7 @@ if(mode==='claim'){
  let preview={status:'not_verified'};
  if(verified&&report.previewSync?.status==='requested'){
   const until=Date.now()+8*60000;
-  do{try{const r=await fetch('https://wl03005685-stack.github.io/alphaflow-preview/sync-status.json?cloud='+process.env.GITHUB_RUN_ID,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(r.ok){const value=await r.json();if(value.sourceContentId===report.publication.contentId&&Date.parse(value.syncedAt)>=Date.parse(report.publication.checkedAt)){preview={status:'verified',sourceContentId:value.sourceContentId,syncedAt:value.syncedAt,checkedAt:new Date().toISOString()};break;}}}catch{}await new Promise(r=>setTimeout(r,15000));}while(Date.now()<until);
+  do{try{const result=await verifyCloudPreview(report,{root,validateAppend:validateThirdPartyHoldingsAppend});if(result){preview=result;break;}}catch(error){console.warn('Preview verification pending: '+String(error.message).slice(0,160));}await new Promise(r=>setTimeout(r,15000));}while(Date.now()<until);
  }
  const failures=Object.entries(report?.funds??{}).filter(([,f])=>f.outcome==='failed').map(([symbol])=>symbol);
  const priceFailures=report?.marketRefresh?.failed;
