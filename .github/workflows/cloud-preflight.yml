@@ -1,0 +1,37 @@
+name: Test AlphaFlow cloud collection
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: alphaflow-cloud-preflight
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download the verified public collector
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --max-time 90 https://alphaflow-observation-lab.wl03005685.chatgpt.site/alphaflow-collector.zip -o collector.zip
+          echo '6fc88a7449c233d45ac7c7b099e63876b90f923c0eb6af46901e2db8a913d58a  collector.zip' | sha256sum -c -
+          unzip -q collector.zip -d cloud
+          cp scripts/cloud-preflight.mjs cloud/collector/cloud-preflight.mjs
+      - name: Install the pinned browser runtime
+        working-directory: cloud/collector
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Check issuer access without publishing
+        working-directory: cloud/collector
+        run: node cloud-preflight.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cloud-collection-evidence-${{ github.run_id }}
+          path: cloud/collector/cloud-evidence
+          retention-days: 7
