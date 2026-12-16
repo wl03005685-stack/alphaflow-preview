@@ -96,6 +96,8 @@ jobs:
             cloud/state/last-run.json
             cloud/state/task-status.json
             cloud/state/cloud-result.json
+            cloud/state/cloud-claim.json
+            cloud/state/bundled-seeds.json
             cloud/state/host-audit
             cloud/state/third-party-00406A
             cloud/state/third-party-global
