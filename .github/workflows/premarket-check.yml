@@ -1,0 +1,35 @@
+name: Check AlphaFlow data before market open
+on:
+  schedule:
+    # Taipei 00:05 primary deadline acceptance, then 08:00 premarket check.
+    - cron: '5 16 * * *'
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: alphaflow-premarket-check
+  cancel-in-progress: false
+jobs:
+  check:
+    if: ${{ github.event_name != 'schedule' || vars.ALPHAFLOW_CLOUD_SCHEDULE == 'enabled' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the versioned acceptance logic
+        run: node scripts/verify-collector-runtime.mjs
+      - name: Check archived deadline evidence and both public versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/premarket-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: premarket-acceptance-${{ github.run_id }}
+          path: premarket-evidence
+          retention-days: 14
