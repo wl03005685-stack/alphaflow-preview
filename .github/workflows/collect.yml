@@ -72,7 +72,12 @@ jobs:
         working-directory: cloud
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node collector/run.mjs --scheduled
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            node collector/run.mjs --scheduled
+          else
+            node collector/run.mjs
+          fi
       - name: Verify the published results and record the final state
         if: always() && steps.slot.outputs.run == 'true'
         working-directory: cloud/collector
